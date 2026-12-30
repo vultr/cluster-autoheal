@@ -49,6 +49,69 @@ repairPolicy:
     - condition: Ready
       minRepairWait: 30m
       action: replace
+    # --- AMD GPU conditions (CNPE-869) ---
+    # Hardware faults — replacement-grade
+    - condition: AMDGPUXgmi
+      reason: XGMILinkError
+      minRepairWait: 30m
+      action: replace
+    - condition: AMDGPUWafl
+      reason: WAFLLinkError
+      minRepairWait: 30m
+      action: replace
+    - condition: AMDGPUBadPageRetirement
+      reason: BadPageRetirementThreshold
+      minRepairWait: 30m
+      action: replace
+    - condition: AMDGPUOnDieEcc
+      reason: OnDieECCFatal
+      minRepairWait: 30m
+      action: replace
+    - condition: AMDGPUCrc
+      reason: E2ECRCFatal
+      minRepairWait: 30m
+      action: replace
+    - condition: AMDGPUHbmError
+      reason: HBMFatalError
+      minRepairWait: 30m
+      action: replace
+    - condition: AMDGPUHardwareAssertionHwa
+      reason: HardwareAssertion
+      minRepairWait: 30m
+      action: replace
+    # Recoverable — reboot first
+    - condition: AMDGPUUnhealthy
+      reason: UncorrectableECCError
+      minRepairWait: 10m
+      action: reboot
+    - condition: AMDGPUOnDieEcc
+      reason: OnDieECCUncorrected
+      minRepairWait: 10m
+      action: reboot
+    - condition: AMDGPUCrc
+      reason: E2ECRCUncorrected
+      minRepairWait: 10m
+      action: reboot
+    - condition: AMDGPUWatchdogTimeout
+      reason: WatchdogTimeout
+      minRepairWait: 10m
+      action: reboot
+    - condition: AMDGPUDeviceInternalError
+      reason: DeviceInternalFatal
+      minRepairWait: 15m
+      action: reboot
+    - condition: AMDGPUDeviceInternalError
+      reason: DeviceInternalUncorrected
+      minRepairWait: 10m
+      action: reboot
+    - condition: AMDGPUThermalViolation
+      reason: JunctionTemperatureExceeded
+      minRepairWait: 10m
+      action: reboot
+    - condition: AMDGPUThermalViolation
+      reason: MemoryTemperatureExceeded
+      minRepairWait: 10m
+      action: reboot
 
 vultr:
   apiKey: ""
