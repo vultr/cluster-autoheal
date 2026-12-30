@@ -95,8 +95,21 @@ Default rules:
 | `NetworkingReady` | `30m` | `replace` |
 | `StorageReady` | `30m` | `replace` |
 | `Ready` | `30m` | `replace` |
-
-Conditions without a rule, such as `DiskPressure` and `MemoryPressure`, do not trigger repair by default.
+| `AMDGPUXgmi` | `30m` | `replace` |
+| `AMDGPUWafl` | `30m` | `replace` |
+| `AMDGPUBadPageRetirement` | `30m` | `replace` |
+| `AMDGPUOnDieEcc` | `30m` | `replace` |
+| `AMDGPUCrc E2ECRCFatal` | `30m` | `replace` |
+| `AMDGPUHbmError` | `30m` | `replace` |
+| `AMDGPUHardwareAssertionHwa` | `30m` | `replace` |
+| `AMDGPUUnhealthy` | `10m` | `reboot` |
+| `AMDGPUOnDieEcc` | `10m` | `reboot` |
+| `AMDGPUCrc E2ECRCUncorrected` | `10m` | `reboot` |
+| `AMDGPUWatchdogTimeout` | `10m` | `reboot` |
+| `AMDGPUDeviceInternalError DeviceInternalFatal` | `15m` | `reboot` |
+| `AMDGPUDeviceInternalError DeviceInternalUncorrected` | `10m` | `reboot` |
+| `AMDGPUThermalViolation JunctionTemperatureExceeded` | `10m` | `reboot` |
+| `AMDGPUThermalViolation MemoryTemperatureExceeded` | `10m` | `reboot` |
 
 Example repair policy:
 

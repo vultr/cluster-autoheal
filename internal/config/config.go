@@ -105,6 +105,21 @@ func DefaultRepairRules() []RepairRule {
 		{Condition: "NetworkingReady", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
 		{Condition: "StorageReady", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
 		{Condition: "Ready", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUXgmi", Reason: "XGMILinkError", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUWafl", Reason: "WAFLLinkError", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUBadPageRetirement", Reason: "BadPageRetirementThreshold", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUOnDieEcc", Reason: "OnDieECCFatal", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUCrc", Reason: "E2ECRCFatal", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUHbmError", Reason: "HBMFatalError", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUHardwareAssertionHwa", Reason: "HardwareAssertion", MinRepairWait: Duration{Duration: 30 * time.Minute}, Action: ActionReplace},
+		{Condition: "AMDGPUUnhealthy", Reason: "UncorrectableECCError", MinRepairWait: Duration{Duration: 10 * time.Minute}, Action: ActionReboot},
+		{Condition: "AMDGPUOnDieEcc", Reason: "OnDieECCUncorrected", MinRepairWait: Duration{Duration: 10 * time.Minute}, Action: ActionReboot},
+		{Condition: "AMDGPUCrc", Reason: "E2ECRCUncorrected", MinRepairWait: Duration{Duration: 10 * time.Minute}, Action: ActionReboot},
+		{Condition: "AMDGPUWatchdogTimeout", Reason: "WatchdogTimeout", MinRepairWait: Duration{Duration: 10 * time.Minute}, Action: ActionReboot},
+		{Condition: "AMDGPUDeviceInternalError", Reason: "DeviceInternalFatal", MinRepairWait: Duration{Duration: 15 * time.Minute}, Action: ActionReboot},
+		{Condition: "AMDGPUDeviceInternalError", Reason: "DeviceInternalUncorrected", MinRepairWait: Duration{Duration: 10 * time.Minute}, Action: ActionReboot},
+		{Condition: "AMDGPUThermalViolation", Reason: "JunctionTemperatureExceeded", MinRepairWait: Duration{Duration: 10 * time.Minute}, Action: ActionReboot},
+		{Condition: "AMDGPUThermalViolation", Reason: "MemoryTemperatureExceeded", MinRepairWait: Duration{Duration: 10 * time.Minute}, Action: ActionReboot},
 	}
 }
 
